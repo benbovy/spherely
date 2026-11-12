@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Get Date
         id: get-date
@@ -61,6 +63,7 @@ jobs:
           ref: main
           path: deps/s2geography
           fetch-depth: 0
+          persist-credentials: false
         if: |
           matrix.dev == true
 
@@ -114,6 +117,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: prefix-dev/setup-pixi@v0.10.0
         with:
