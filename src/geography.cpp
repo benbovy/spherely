@@ -313,13 +313,18 @@ void init_geography(py::module& m) {
         return writer.write_feature(geog.geog());
     });
 
-    pygeography.def("__eq__", [](const Geography& geog1, const Geography& geog2) {
-        s2geog::ShapeIndexGeography idx1{geog1.geog()};
-        s2geog::ShapeIndexGeography idx2{geog2.geog()};
+    pygeography.def(
+        "__eq__",
+        [](const Geography& geog1, const Geography& geog2) {
+            s2geog::ShapeIndexGeography idx1{geog1.geog()};
+            s2geog::ShapeIndexGeography idx2{geog2.geog()};
 
-        S2BooleanOperation::Options options;
-        return s2geog::s2_equals(idx1, idx2, options);
-    });
+            S2BooleanOperation::Options options;
+            return s2geog::s2_equals(idx1, idx2, options);
+        },
+        py::is_operator()  // Make type mismatches i.e. spherely.Geography, None fall back to the
+                           // RHS __eq__
+    );
 
     pygeography.def(py::pickle([](Geography& geog) { return geog.encode(); },
                                [](py::tuple& encoded) { return Geography::decode(encoded); }));
