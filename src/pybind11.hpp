@@ -36,7 +36,7 @@ public:
         PyObject* source = ptr();
 
         // TODO: case of Python `None` and/or `NaN` (empty geography)
-
+        // TODO: have been sidestepping this for now
         // cache Geography type_info for performance
         if (!geography_tinfo) {
             // std::cout << "set pytype" << std::endl;
@@ -77,6 +77,11 @@ public:
 
         auto inst = reinterpret_cast<py::detail::instance*>(source);
         return reinterpret_cast<Geography*>(inst->simple_value_holder[0]);
+    }
+
+    bool is_none() const {
+        PyObject* source = ptr();
+        return source == Py_None;
     }
 
     // C++ -> Python conversion

@@ -31,6 +31,9 @@ public:
         : m_func(std::forward<F>(func)), m_options(options) {}
 
     bool operator()(PyObjectGeography a, PyObjectGeography b) const {
+        if (a.is_none() || b.is_none()) {
+            return false;
+        }
         const auto& a_index = a.as_geog_ptr()->geog_index();
         const auto& b_index = b.as_geog_ptr()->geog_index();
         return m_func(a_index, b_index, m_options);

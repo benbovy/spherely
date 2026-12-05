@@ -10120,7 +10120,7 @@ packages:
 - pypi: ./
   name: spherely
   version: 0.1.1
-  sha256: 096d26795d648aedb30e938e497388ddb364ad928d3105baa574c329a8091598
+  sha256: f9a45b0b92581c319a66924dedbbd6b0cd1892fb27445c9d678b025af51b847e
   requires_dist:
   - numpy
   - pytest>=6.0 ; extra == 'test'

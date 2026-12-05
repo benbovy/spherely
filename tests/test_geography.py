@@ -18,10 +18,10 @@ def test_geography_type() -> None:
 
 
 def test_is_geography() -> None:
-    arr = np.array([1, 2.33, spherely.create_point(30, 6)])
+    arr = np.array([1, 2.33, spherely.create_point(30, 6), None])
 
     actual = spherely.is_geography(arr)
-    expected = np.array([False, False, True])
+    expected = np.array([False, False, True, False])
     np.testing.assert_array_equal(actual, expected)
 
 

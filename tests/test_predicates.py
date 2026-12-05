@@ -46,6 +46,9 @@ def test_equals() -> None:
     b2 = spherely.create_point(50, 8)
     assert spherely.equals(a2, b2)
 
+    # null inequality
+    assert not spherely.equals(a2, None)
+
 
 def test_contains() -> None:
     # test array + scalar
