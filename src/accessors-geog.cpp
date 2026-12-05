@@ -1,6 +1,8 @@
 #include <s2geography.h>
 #include <s2geography/geography.h>
 
+#include <limits>
+
 #include "constants.hpp"
 #include "creation.hpp"
 #include "geography.hpp"
@@ -35,10 +37,21 @@ double distance(PyObjectGeography a,
 }
 
 double area(PyObjectGeography a, double radius = numeric_constants::EARTH_RADIUS_METERS) {
+    if (*a == Py_None) {
+        if (a.is_none()) {
+            return std::numeric_limits<double>::quiet_NaN();
+        }
+    }
     return s2geog::s2_area(a.as_geog_ptr()->geog()) * radius * radius;
 }
 
 double length(PyObjectGeography a, double radius = numeric_constants::EARTH_RADIUS_METERS) {
+    if (*a == Py_None) {
+        if (a.is_none()) {
+            return std::numeric_limits<double>::quiet_NaN();
+        }
+    }
+
     return s2geog::s2_length(a.as_geog_ptr()->geog()) * radius;
 }
 

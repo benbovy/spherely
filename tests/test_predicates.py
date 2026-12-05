@@ -46,6 +46,19 @@ def test_equals() -> None:
     b2 = spherely.create_point(50, 8)
     assert spherely.equals(a2, b2)
 
+    # null inequality
+    assert not spherely.equals(a2, None)
+    # array null
+    arr = np.array([a2, b2])
+    arr2 = np.array([a2, None])
+    actual = spherely.equals(arr, arr2)
+    expected = np.array([True, False])
+    np.testing.assert_array_equal(actual, expected)
+    # __eq__
+    actual = arr == arr2
+    expected = np.array([True, False])
+    np.testing.assert_array_equal(actual, expected)
+
 
 def test_contains() -> None:
     # test array + scalar

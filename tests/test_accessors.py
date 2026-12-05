@@ -161,9 +161,11 @@ def test_area() -> None:
     assert result == pytest.approx(expected * spherely.EARTH_RADIUS_METERS**2, 1e-9)
 
     # array
-    actual = spherely.area([geog], radius=1)
+    actual = spherely.area([geog, None], radius=1)
     assert isinstance(actual, np.ndarray)
+    nan = actual[1]
     actual = actual[0]
+    assert np.isnan(nan)
     assert isinstance(actual, float)
     assert actual == pytest.approx(4 * math.pi / 8, 1e-9)
 

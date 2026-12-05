@@ -29,6 +29,7 @@ Repository = "https://github.com/benbovy/spherely"
 test = ["pytest>=6.0"]
 
 [tool.scikit-build]
+editable.rebuild = true
 sdist.exclude = [".github"]
 build-dir = "build/{wheel_tag}"
 

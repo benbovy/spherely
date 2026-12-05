@@ -166,6 +166,13 @@ def test_wkb_roundtrip(geog) -> None:
     assert str(result) == str(geog)
 
 
+def test_wkb_nullable() -> None:
+    wkb = spherely.to_wkb(None)
+    assert wkb is None
+    result = spherely.from_wkb(wkb)
+    assert result is None
+
+
 def test_from_wkb_oriented() -> None:
     # WKB for POLYGON ((0 0, 0 10, 10 10, 10 0, 0 0)) -> non-CCW box
     wkb = bytes.fromhex(

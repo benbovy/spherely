@@ -65,7 +65,7 @@ inline PyObjectGeography make_py_geography(S&& s2_obj) {
 }
 
 /*
-** Helper to create a shperely::Geography object from one s2geography::Geography
+** Helper to create a spherely::Geography object from one s2geography::Geography
 ** object.
 *
 ** @tparam T The S2Geography type

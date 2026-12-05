@@ -60,6 +60,10 @@ public:
     }
 
     PyObjectGeography operator()(py::bytes bytes) const {
+        if (bytes.is_none()) {
+            py::object none = py::none();
+            return static_cast<PyObjectGeography&>(none);
+        }
         return make_py_geography(m_reader->ReadFeature(bytes));
     }
 
@@ -74,6 +78,10 @@ public:
     }
 
     py::bytes operator()(PyObjectGeography obj) const {
+        if (obj.is_none()) {
+            // TODO this is a hack to keep the py:bytes return type, it probably doesn't scale
+            return py::reinterpret_borrow<py::bytes>(py::none());
+        }
         return m_writer->WriteFeature(obj.as_geog_ptr()->geog());
     }
 
