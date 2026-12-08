@@ -13,6 +13,8 @@ on:
       - "MANIFEST.in"
       - "pyproject.toml"
 
+permissions: {}
+
 jobs:
   build_sdist:
     name: Build sdist

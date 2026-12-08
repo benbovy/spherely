@@ -1,10 +1,12 @@
+name: Run tests
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 
-name: Run tests
+permissions: {}
 
 jobs:
   test:
