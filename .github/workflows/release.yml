@@ -76,7 +76,6 @@ jobs:
         with:
           path: ${{ runner.temp }}/3rd-party/dist
           key: ${{ matrix.os }}-${{ matrix.arch }}-${{ env.ABSL_VERSION }}-${{ env.S2GEOMETRY_VERSION }}-${{ env.S2GEOGRAPHY_VERSION }}-${{ hashFiles('ci/*') }}
-          lookup-only: true
 
       - name: Copy 3rd-party license files
         run: |
@@ -97,7 +96,6 @@ jobs:
         with:
           path: "c:\\vcpkg\\installed"
           key: vcpkg-${{ runner.os }}
-          lookup-only: true
 
       - name: Install abseil openssl and s2geometry (Windows)
         if: runner.os == 'Windows'
