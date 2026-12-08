@@ -19,7 +19,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'codecov/codecov-action@v7.1.1'
         - 'mamba-org/setup-micromamba@v3.2.1'
-        - 'prefix-dev/setup-pixi@v0.10.0'
+        - 'prefix-dev/setup-pixi@v0.11.3'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
@@ -83,9 +83,9 @@ dependencies:
         commit: 'sha1-f457c30a868e4760d3a6fcea5f25dc655b8edf39'
         owner_id: 66118895
         repo_id: 595118157
-    'prefix-dev/setup-pixi@v0.10.0':
-        ref: 'v0.10.0'
-        commit: 'sha1-a09b6247153796b190642a2b53fac4241043cf6f'
+    'prefix-dev/setup-pixi@v0.11.3':
+        ref: 'v0.11.3'
+        commit: 'sha1-9936258fee697aff89b3fed6ca1f80a382ef694e'
         owner_id: 111356225
         repo_id: 686703662
     'pypa/cibuildwheel@v4.3.5':
