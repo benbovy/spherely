@@ -18,7 +18,3 @@ repos:
       - id: clang-format
         args: [--style=file]
         types_or: [c, c++]
-
-ci:
-  autofix_prs: false
-  autoupdate_schedule: quarterly
