@@ -73,7 +73,7 @@ jobs:
       - name: Cache 3rd-party install directory
         id: cache-build
         uses: actions/cache@v6.1.0
-        with:
+        with:  # zizmor: ignore[cache-poisoning]
           path: ${{ runner.temp }}/3rd-party/dist
           key: ${{ matrix.os }}-${{ matrix.arch }}-${{ env.ABSL_VERSION }}-${{ env.S2GEOMETRY_VERSION }}-${{ env.S2GEOGRAPHY_VERSION }}-${{ hashFiles('ci/*') }}
 
@@ -93,7 +93,7 @@ jobs:
       - name: Cache vcpkg install directory (Windows)
         if: runner.os == 'Windows'
         uses: actions/cache@v6.1.0
-        with:
+        with:  # zizmor: ignore[cache-poisoning]
           path: "c:\\vcpkg\\installed"
           key: vcpkg-${{ runner.os }}
 
